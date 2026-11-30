@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace KonradMichalik\SolrDashboardWidgets\DataProvider;
 
 use Throwable;
+use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Database\{Connection, ConnectionPool};
 use TYPO3\CMS\Core\Database\Query\QueryBuilder;
 
@@ -30,6 +31,7 @@ final readonly class LastIndexingRunDataProvider
 
     public function __construct(
         private ConnectionPool $connectionPool,
+        private Context $context = new Context(),
     ) {}
 
     /**
@@ -95,7 +97,7 @@ final readonly class LastIndexingRunDataProvider
 
     public function getHumanReadableEta(int $timestamp): string
     {
-        $diff = $timestamp - time();
+        $diff = $timestamp - $this->context->getAspect('date')->getDateTime()->getTimestamp();
 
         if ($diff <= 0) {
             return 'due';
@@ -118,7 +120,7 @@ final readonly class LastIndexingRunDataProvider
 
     public function getStatus(int $timestamp): string
     {
-        $age = time() - $timestamp;
+        $age = $this->context->getAspect('date')->getDateTime()->getTimestamp() - $timestamp;
 
         if ($age > self::ERROR_THRESHOLD) {
             return 'error';
@@ -133,7 +135,7 @@ final readonly class LastIndexingRunDataProvider
 
     public function getHumanReadableAge(int $timestamp): string
     {
-        $diff = time() - $timestamp;
+        $diff = $this->context->getAspect('date')->getDateTime()->getTimestamp() - $timestamp;
 
         if ($diff < 60) {
             return $diff.' seconds';
