@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace KonradMichalik\SolrDashboardWidgets\DataProvider;
 
 use Throwable;
+use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Database\{Connection, ConnectionPool};
 
 /**
@@ -27,6 +28,7 @@ final readonly class SearchStatisticsDataProvider
 
     public function __construct(
         private ConnectionPool $connectionPool,
+        private Context $context = new Context(),
     ) {}
 
     public function isTableAvailable(): bool
@@ -46,7 +48,7 @@ final readonly class SearchStatisticsDataProvider
      */
     public function getTopSearchTerms(int $days = 30, int $limit = 10): array
     {
-        $since = time() - ($days * 86400);
+        $since = $this->context->getAspect('date')->getDateTime()->getTimestamp() - ($days * 86400);
         $rows = $this->fetchTerms($since, $limit, true);
 
         return $this->attachPercentages($rows, $this->countSearches($since, true));
@@ -57,7 +59,7 @@ final readonly class SearchStatisticsDataProvider
      */
     public function getNoHitQueries(int $days = 30, int $limit = 5): array
     {
-        $since = time() - ($days * 86400);
+        $since = $this->context->getAspect('date')->getDateTime()->getTimestamp() - ($days * 86400);
         $rows = $this->fetchTerms($since, $limit, false);
 
         return $this->attachPercentages($rows, $this->countSearches($since, false));
@@ -103,7 +105,7 @@ final readonly class SearchStatisticsDataProvider
      */
     public function getSearchVolumePerDay(int $days = 14): array
     {
-        $since = time() - ($days * 86400);
+        $since = $this->context->getAspect('date')->getDateTime()->getTimestamp() - ($days * 86400);
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::TABLE);
 
         $rows = $queryBuilder

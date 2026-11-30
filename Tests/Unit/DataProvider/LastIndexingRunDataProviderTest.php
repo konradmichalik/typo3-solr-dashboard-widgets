@@ -15,6 +15,7 @@ namespace KonradMichalik\SolrDashboardWidgets\Tests\Unit\DataProvider;
 
 use Doctrine\DBAL\Result;
 use KonradMichalik\SolrDashboardWidgets\DataProvider\LastIndexingRunDataProvider;
+use KonradMichalik\Ttt\Attribute\FreezeTime;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use TYPO3\CMS\Core\Database\ConnectionPool;
@@ -26,6 +27,7 @@ use TYPO3\CMS\Core\Database\Query\QueryBuilder;
  *
  * @author Konrad Michalik <hej@konradmichalik.dev>
  */
+#[FreezeTime('now')]
 final class LastIndexingRunDataProviderTest extends TestCase
 {
     private ConnectionPool&MockObject $connectionPool;
