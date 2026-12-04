@@ -38,6 +38,7 @@ return [
         'editorconfig',
         'gitattributes',
         'gitignore',
+        'gitleaksignore',
         'packaging_exclude.php',
         'phpunit.functional.xml',
         'phpunit.xml',
