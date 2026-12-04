@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4f54cc469ba9b05dd5feb4b7d63135ad",
+    "content-hash": "9cf12f055be0e570f9f210b28fb77c7f",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",

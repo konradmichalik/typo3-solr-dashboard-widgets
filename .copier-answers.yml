@@ -15,6 +15,6 @@ php_namespace: KonradMichalik\SolrDashboardWidgets
 repository_name: typo3-solr-dashboard-widgets
 ter_publish: true
 title: Solr Dashboard Widgets
-typo3_constraint: ^13.0 || ^14.0
+typo3_constraint: ^13.4 || ^14.0
 typoscript: false
 vendor: konradmichalik
