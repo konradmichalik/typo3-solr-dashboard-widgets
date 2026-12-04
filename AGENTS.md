@@ -7,8 +7,7 @@ Guidance for coding agents working in this repository.
 TYPO3 extension (`typo3_solr_dashboard_widgets`, `konradmichalik/typo3-solr-dashboard-widgets`) that ships a Solr Overview dashboard preset and nine widgets for EXT:solr. It is a thin adapter on the TYPO3 Dashboard: all domain knowledge lives in data providers, widgets assemble view data and the Chart.js config.
 
 - Namespace: `KonradMichalik\SolrDashboardWidgets\`
-- PHP: `~8.2 || ~8.3 || ~8.4 || ~8.5`
-- TYPO3: `^13.0 || ^14.0` (with `apache-solr-for-typo3/solr` `^13.0 || ^14.0`)
+- Supported PHP and TYPO3 versions: `require` in `composer.json` (with `apache-solr-for-typo3/solr`)
 - License: GPL-2.0-or-later
 
 ## Structure
@@ -20,9 +19,10 @@ TYPO3 extension (`typo3_solr_dashboard_widgets`, `konradmichalik/typo3-solr-dash
 - `Configuration/Backend/`: `DashboardWidgetGroups.php` and `DashboardPresets.php` (`solrSearchInsights` and `solrOverview`)
 - `Configuration/Icons.php`, `Resources/`: icons, Fluid templates, CSS
 - `Tests/Unit/DataProvider/`: PHPUnit tests
+- `.ddev/`: managed by the DDEV add-on `konradmichalik/ddev-typo3-multi-version-extension`, never edited by hand. `config.yaml` is the project's own
 - `Tests/Acceptance/Fixtures/`: dev-only seed data and scripts (`solr_seed.sh`, `scheduler_seed.sh`) consumed by the DDEV setup, no acceptance test framework runs them
 - `Tests/CGL/`: isolated Composer project with the code style and analysis tooling
-- `Documentation/`: images
+- `docs/images/`: screenshots for the README
 
 ### Widget pipeline
 
@@ -43,7 +43,7 @@ ddev install all               # TYPO3 13 and 14, seeds Solr and fixtures
 ddev install 13                # single version
 ddev 13 typo3 cache:flush      # TYPO3 CLI for one version
 
-ddev cgl lint                  # lint:composer, lint:editorconfig, lint:php
+ddev cgl lint                  # Composer, EditorConfig, language files, PHP CS Fixer
 ddev cgl fix                   # auto-fix
 ddev cgl sca                   # PHPStan
 ddev cgl analyze               # composer-dependency-analyser
@@ -56,11 +56,11 @@ ddev cgl migration             # Rector
 
 ```bash
 ddev composer test             # PHPUnit, no coverage
-ddev composer test:coverage    # PHPUnit with Xdebug coverage
+ddev composer test:coverage    # PHPUnit with coverage (pcov)
 ddev exec vendor/bin/phpunit -c phpunit.xml --filter <testName>
 ```
 
-CI runs PHPUnit through a reusable workflow on PHP 8.2 to 8.5, TYPO3 13.4 and 14.3, with highest and lowest dependencies. It also runs CGL, a security workflow and OpenSSF Scorecard.
+CI runs the reusable `tests-typo3` workflow on the PHP and TYPO3 versions in `.github/workflows/tests.yml`, with highest and lowest dependencies. It also runs CGL (PHPStan against the locked TYPO3 13.4 and against 14.3), a security workflow and OpenSSF Scorecard. `phpunit.xml` fails on warnings and risky tests.
 
 Test gotchas:
 - The QueryBuilder mock must stub `createNamedParameter` with `willReturn(':p0')`. `willReturnArgument(0)` returns ints for timestamp parameters and violates the `: string` return type
@@ -68,14 +68,19 @@ Test gotchas:
 
 ## Code style and static analysis
 
-- PHP CS Fixer with `konradmichalik/php-cs-fixer-preset`
+- PHP CS Fixer with `konradmichalik/php-cs-fixer-preset`. It generates the license header, run `ddev cgl fix:php`
 - PHPStan with `konradmichalik/phpstan-typo3-preset`. Cognitive complexity caps: 40 per class, 10 per function-like, so extract helpers before adding branches
 - Annotate `array` returns in PHPDoc (`@return array<string, mixed>`, `@return list<string>`), a bare `: array` trips `missingType.iterableValue`
-- Rector and composer-dependency-analyser via `ddev cgl`
+- Exceptions go below the marked line in `Tests/CGL/phpstan.neon` with a comment, the baseline is a last resort
+- Dead code detection (`shipmonk/dead-code-detector` with `konradmichalik/phpstan-typo3-dead-code`) runs inside `sca`. Usages in tests do not count. Public API that nothing in the repository calls needs `@api`
+- The ttt rule `ttt.directGlobalState` flags direct changes of `$GLOBALS`, `putenv()` and singletons in tests. Use the ttt attribute instead
+- Read the current time from the injected `Context`. `time()`, `date()` without a timestamp and `new DateTimeImmutable()` without an argument are disallowed in `Classes/`. Exception codes must lie between `1000000000` and `2147483647` and be unique
+- Rector migrates to the lowest supported PHP and TYPO3 versions, composer-dependency-analyser checks the dependencies, both via `ddev cgl`
+- Every label in `locallang.xlf` needs its `de.locallang.xlf` counterpart, `ddev cgl lint:language` checks it
 
 ## Git workflow
 
 - Branch from `main`, open a pull request
 - Commit format: `<type>: <description>` with type one of feat, fix, refactor, docs, test, chore, perf, ci
-- The type is mandatory on commits and on PR titles. `.github/workflows/pr-labels.yml` turns it into a label and `.github/release.yml` sorts the generated release notes by it: `feat` and `perf` are Improved, `fix` is Fixed, `docs` is Documentation, `chore(deps)` is Dependencies, the rest is Changed. The scope `security` (`fix(security):`) marks a security fix, a `!` (`feat!:`) a breaking change
+- The type is mandatory on commits and on PR titles. `.github/workflows/pr-labels.yml` turns it into a label and `.github/release.yml` sorts the generated release notes by it: `feat` and `perf` are Improved, `fix` is Fixed, `docs` is Documentation, `chore(deps)` is Dependencies, `refactor`, `test`, `ci` and `chore` are Changed. Other types end up in Other changes. The scope `security` (`fix(security):`) marks a security fix, a `!` (`feat!:`) a breaking change
 - No co-author trailers

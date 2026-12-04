@@ -138,6 +138,22 @@
 				<target>Zeigt die Trefferquoten der Solr-Caches (Filter, Query Result, Document) über alle Cores hinweg.</target>
 			</trans-unit>
 
+			<trans-unit id="button.siteConfig" resname="button.siteConfig">
+				<source>Site Configuration</source>
+				<target>Site-Konfiguration</target>
+			</trans-unit>
+			<trans-unit id="button.indexQueue" resname="button.indexQueue">
+				<source>Index Queue</source>
+				<target>Index-Warteschlange</target>
+			</trans-unit>
+			<trans-unit id="button.solrInfo" resname="button.solrInfo">
+				<source>Solr Info</source>
+				<target>Solr-Info</target>
+			</trans-unit>
+			<trans-unit id="button.scheduler" resname="button.scheduler">
+				<source>Scheduler</source>
+				<target>Scheduler</target>
+			</trans-unit>
 			<trans-unit id="button.solrAdminUi" resname="button.solrAdminUi">
 				<source>Solr Admin UI</source>
 				<target>Solr Admin-UI</target>
@@ -175,13 +191,21 @@
 				<target>Cleanup-Scheduler-Task empfohlen</target>
 			</trans-unit>
 
+			<trans-unit id="preset.solrSearchInsights.title" resname="preset.solrSearchInsights.title">
+				<source>Solr Search Insights</source>
+				<target>Solr-Suchanalyse</target>
+			</trans-unit>
+			<trans-unit id="preset.solrSearchInsights.description" resname="preset.solrSearchInsights.description">
+				<source>Search-focused dashboard with top terms, volume trends, and indexing status.</source>
+				<target>Suchorientiertes Dashboard mit den häufigsten Suchbegriffen, Volumentrends und Indexierungsstatus.</target>
+			</trans-unit>
 			<trans-unit id="preset.solrOverview.title" resname="preset.solrOverview.title">
 				<source>Solr Overview</source>
 				<target>Solr-Übersicht</target>
 			</trans-unit>
 			<trans-unit id="preset.solrOverview.description" resname="preset.solrOverview.description">
-				<source>A predefined dashboard with all Solr widgets.</source>
-				<target>Ein vordefiniertes Dashboard mit allen Solr-Widgets.</target>
+				<source>Complete dashboard with all Solr widgets including server health and cache metrics.</source>
+				<target>Vollständiges Dashboard mit allen Solr-Widgets, einschließlich Server-Zustand und Cache-Metriken.</target>
 			</trans-unit>
 		</body>
 	</file>

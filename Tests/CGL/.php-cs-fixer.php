@@ -41,6 +41,7 @@ return Config::create()
     ->withFinder(
         static fn (Finder $finder) => $finder
             ->in($rootPath)
-            ->notPath(['ext_emconf.php', '.ddev']),
+            ->exclude(['.ddev'])
+            ->notPath(['ext_emconf.php']),
     )
 ;
