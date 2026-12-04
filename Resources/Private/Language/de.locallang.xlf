@@ -144,7 +144,7 @@
 			</trans-unit>
 			<trans-unit id="button.indexQueue" resname="button.indexQueue">
 				<source>Index Queue</source>
-				<target>Index-Queue</target>
+				<target>Index-Warteschlange</target>
 			</trans-unit>
 			<trans-unit id="button.solrInfo" resname="button.solrInfo">
 				<source>Solr Info</source>
@@ -204,8 +204,8 @@
 				<target>Solr-Übersicht</target>
 			</trans-unit>
 			<trans-unit id="preset.solrOverview.description" resname="preset.solrOverview.description">
-				<source>A predefined dashboard with all Solr widgets.</source>
-				<target>Ein vordefiniertes Dashboard mit allen Solr-Widgets.</target>
+				<source>Complete dashboard with all Solr widgets including server health and cache metrics.</source>
+				<target>Vollständiges Dashboard mit allen Solr-Widgets, einschließlich Server-Zustand und Cache-Metriken.</target>
 			</trans-unit>
 		</body>
 	</file>
