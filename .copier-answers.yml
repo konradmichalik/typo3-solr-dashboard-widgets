@@ -1,0 +1,20 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: 0.2.0
+_src_path: https://github.com/konradmichalik/typo3-extension-template.git
+author_email: hej@konradmichalik.dev
+author_name: Konrad Michalik
+category: be
+composer_name: konradmichalik/typo3-solr-dashboard-widgets
+copyright_year: 2026
+description: Dashboard widgets for Apache Solr in TYPO3 Backend.
+extension_key: typo3_solr_dashboard_widgets
+functional_tests: false
+icon_file: Extension.png
+php_min: '8.2'
+php_namespace: KonradMichalik\SolrDashboardWidgets
+repository_name: typo3-solr-dashboard-widgets
+ter_publish: true
+title: Solr Dashboard Widgets
+typo3_constraint: ^13.0 || ^14.0
+typoscript: false
+vendor: konradmichalik

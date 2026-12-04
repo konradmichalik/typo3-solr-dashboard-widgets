@@ -154,4 +154,3 @@ services:
         iconIdentifier: 'typo3-solr-dashboard-widgets-cache-hit-rates'
         height: 'medium'
         width: 'small'
-

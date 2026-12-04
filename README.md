@@ -5,9 +5,8 @@
 # TYPO3 extension `typo3_solr_dashboard_widgets`
 
 [![Latest Stable Version](https://typo3-badges.dev/badge/typo3_solr_dashboard_widgets/version/shields.svg)](https://extensions.typo3.org/extension/typo3_solr_dashboard_widgets)
-![TYPO3](https://img.shields.io/badge/TYPO3-13.0%20%7C%2014.0-orange.svg)
+[![Supported TYPO3 versions](https://typo3-badges.dev/badge/typo3_solr_dashboard_widgets/typo3/shields.svg)](https://extensions.typo3.org/extension/typo3_solr_dashboard_widgets)
 [![Supported PHP Versions](https://img.shields.io/packagist/dependency-v/konradmichalik/typo3-solr-dashboard-widgets/php?logo=php)](https://packagist.org/packages/konradmichalik/typo3-solr-dashboard-widgets)
-![Stability](https://typo3-badges.dev/badge/typo3_solr_dashboard_widgets/stability/shields.svg)
 [![Coverage](https://coveralls.io/repos/github/konradmichalik/typo3-solr-dashboard-widgets/badge.svg?branch=main)](https://coveralls.io/github/konradmichalik/typo3-solr-dashboard-widgets)
 [![CGL](https://img.shields.io/github/actions/workflow/status/konradmichalik/typo3-solr-dashboard-widgets/cgl.yml?label=cgl&logo=github)](https://github.com/konradmichalik/typo3-solr-dashboard-widgets/actions/workflows/cgl.yml)
 [![Tests](https://img.shields.io/github/actions/workflow/status/konradmichalik/typo3-solr-dashboard-widgets/tests.yml?label=tests&logo=github)](https://github.com/konradmichalik/typo3-solr-dashboard-widgets/actions/workflows/tests.yml)
@@ -17,7 +16,12 @@
 
 This extension adds a ready-to-use **Solr Overview** dashboard to the TYPO3 backend with a set of widgets that surface the most relevant information about your [EXT:solr](https://extensions.typo3.org/extension/solr) installation at a glance:
 
-![screenshot.jpg](Documentation/Images/screenshot.jpg)
+![screenshot.jpg](docs/images/screenshot.jpg)
+
+> [!WARNING]
+> This package is in early development stage and may change significantly in the future. I am working steadily to release a stable version as soon as possible.
+
+## ✨ Features
 
 - **Connection & Health** — live ping status per site/core and JVM/query metrics
 - **Indexing** — queue status, errors, last and next scheduler run
@@ -25,19 +29,12 @@ This extension adds a ready-to-use **Solr Overview** dashboard to the TYPO3 back
 - **Index content** — document counts per type across all cores
 - **Caching** — Solr cache hit rates
 
-> [!WARNING]
-> Warning
-> This package is in early development stage and may change significantly in the future. I am working steadily to release a stable version as soon as possible.
-
-> [!NOTE]
-> Props to the [**Apache Solr for TYPO3**](https://github.com/TYPO3-Solr/ext-solr) team — this extension stands entirely on their shoulders. Everything you see here is just a different lens on the data [EXT:solr](https://extensions.typo3.org/extension/solr) already provides.
-
 ## 🔥 Installation
 
 ### Requirements
 
-* TYPO3 13.4 or 14.x
-* PHP 8.2+
+* TYPO3 13.0+ or 14.x
+* PHP 8.2, 8.3, 8.4, 8.5, or 8.6
 * [EXT:solr](https://extensions.typo3.org/extension/solr) ^13.0 or ^14.0
 * `typo3/cms-dashboard`
 
@@ -52,12 +49,11 @@ composer require konradmichalik/typo3-solr-dashboard-widgets
 
 ### TER
 
-[![TER version](https://typo3-badges.dev/badge/typo3_solr_dashboard_widgets/version/shields.svg)](https://extensions.typo3.org/extension/typo3_solr_dashboard_widgets)
 [![TER downloads](https://typo3-badges.dev/badge/typo3_solr_dashboard_widgets/downloads/shields.svg)](https://extensions.typo3.org/extension/typo3_solr_dashboard_widgets)
 
 Download the zip file from [TYPO3 extension repository (TER)](https://extensions.typo3.org/extension/typo3_solr_dashboard_widgets).
 
-### Setup
+## 🚀 Quick start
 
 ```bash
 vendor/bin/typo3 extension:setup --extension=typo3_solr_dashboard_widgets
@@ -83,13 +79,13 @@ All widgets appear in a dedicated **Apache Solr** group in the "Add widget" dial
 
 ### [Connection Status](Classes/Widgets/ConnectionStatusWidget.php)
 
-![Connection Status](Documentation/Images/widget-connection-status.jpg)
+![Connection Status](docs/images/widget-connection-status.jpg)
 
 One card per configured TYPO3 site, listing every Solr core with a live ping result (`OK` / `offline`). Reaches out to Solr on every dashboard refresh.
 
 ### [Solr Health](Classes/Widgets/SolrHealthWidget.php)
 
-![Solr Health](Documentation/Images/widget-solr-health.jpg)
+![Solr Health](docs/images/widget-solr-health.jpg)
 
 Combined node-level health check:
 
@@ -101,7 +97,7 @@ Data is pulled from Solr's `/admin/metrics` and `/admin/info/system` endpoints, 
 
 ### [Last Indexing Run](Classes/Widgets/LastIndexingRunWidget.php)
 
-![Last Indexing Run](Documentation/Images/widget-last-indexing-run.jpg)
+![Last Indexing Run](docs/images/widget-last-indexing-run.jpg)
 
 Shows the most recent execution of any Solr-related scheduler task (e.g. `IndexQueueWorkerTask`) with a human-readable "N minutes ago" and a status badge (OK / warning / error based on age thresholds). Also lists the next scheduled run.
 
@@ -110,25 +106,25 @@ Shows the most recent execution of any Solr-related scheduler task (e.g. `IndexQ
 
 ### [Index Queue Status](Classes/Widgets/IndexQueueStatusWidget.php)
 
-![Index Queue Status](Documentation/Images/widget-index-queue-status.jpg)
+![Index Queue Status](docs/images/widget-index-queue-status.jpg)
 
 Doughnut chart of `tx_solr_indexqueue_item` entries grouped into *Indexed* / *Pending* / *Failed*.
 
 ### [Index Queue Errors](Classes/Widgets/IndexQueueErrorsWidget.php)
 
-![Index Queue Errors](Documentation/Images/widget-index-queue-errors.jpg)
+![Index Queue Errors](docs/images/widget-index-queue-errors.jpg)
 
 Table of the most recent queue entries with a non-empty `errors` column, including record type, uid, truncated error message (full text on hover), and timestamp.
 
 ### [Documents in Index by Type](Classes/Widgets/DocumentsInIndexWidget.php)
 
-![Documents in Index by Type](Documentation/Images/widget-documents-in-index.jpg)
+![Documents in Index by Type](docs/images/widget-documents-in-index.jpg)
 
 Bar chart of document counts **per `type` field value**, aggregated across all reachable cores via Solr's facet API (`facet.field=type`). Reflects what is actually in the index, not what is waiting in the TYPO3 queue.
 
 ### [Search Volume (last 14 days)](Classes/Widgets/SearchVolumeWidget.php)
 
-![Search Volume](Documentation/Images/widget-search-volume.jpg)
+![Search Volume](docs/images/widget-search-volume.jpg)
 
 Line chart of daily search volume over the last 14 days, read from `tx_solr_statistics`.
 
@@ -140,7 +136,7 @@ Line chart of daily search volume over the last 14 days, read from `tx_solr_stat
 
 ### [Search Terms](Classes/Widgets/SearchTermsWidget.php)
 
-![Search Terms](Documentation/Images/widget-search-terms.jpg)
+![Search Terms](docs/images/widget-search-terms.jpg)
 
 Two stacked lists: **Top Queries** (top 3 by count) and **Queries Without Results** (top 3). Uses the same `tx_solr_statistics` data source as Search Volume — the same TypoScript flag is required.
 
@@ -148,7 +144,7 @@ The "Top Search Terms" heading carries a compact storage indicator (e.g. `1.2M`)
 
 ### [Cache Hit Rates](Classes/Widgets/CacheHitRatesWidget.php)
 
-![Cache Hit Rates](Documentation/Images/widget-cache-hit-rates.jpg)
+![Cache Hit Rates](docs/images/widget-cache-hit-rates.jpg)
 
 > [!NOTE]
 > The three Solr searcher caches:
@@ -166,7 +162,7 @@ The extension ships a **Solr Overview** preset (`solrOverview`) that arranges th
 
 New dashboards → **+** → **Solr Overview**.
 
-## 🙌 Credits
+## 💎 Credits
 
 - [**Apache Solr for TYPO3**](https://github.com/TYPO3-Solr/ext-solr) — every bit of data surfaced by this dashboard (index queue, statistics table, Solr connection objects, scheduler task) originates from the [EXT:solr](https://extensions.typo3.org/extension/solr) team's work.
 - [**Apache Solr**](https://solr.apache.org/) — the search platform itself and its admin `/metrics` + `/admin/info/system` endpoints, which power the Solr Health and Cache Hit Rates widgets.
