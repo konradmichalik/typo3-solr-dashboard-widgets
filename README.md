@@ -59,7 +59,7 @@ Download the zip file from [TYPO3 extension repository (TER)](https://extensions
 vendor/bin/typo3 extension:setup --extension=typo3_solr_dashboard_widgets
 ```
 
-Open **Dashboard** in the TYPO3 backend, click **+** in a tab strip and pick **Solr Overview** from the presets. The new tab shows the widgets for every configured Solr site.
+Open **Dashboard** in the TYPO3 backend, click **+** in a tab strip and pick **Solr Overview** from the presets. The new tab shows all nine widgets, each with data from every Solr site and core EXT:solr knows about.
 
 ## ⚡ Usage
 
@@ -158,20 +158,14 @@ The "Top Search Terms" heading carries a compact storage indicator (e.g. `1.2M`)
 
 Aggregated hit ratios shown as progress bars. Useful for spotting cache tuning opportunities.
 
-### Dashboard preset
+### Dashboard presets
 
-The extension ships a **Solr Overview** preset (`solrOverview`) that arranges the eight default widgets in the following order:
+The extension ships two presets for new dashboards (**+** in the tab strip):
 
-1. Connection Status
-1. Solr Health
-1. Last Indexing Run
-1. Search Terms
-1. Index Queue Status
-1. Search Volume
-1. Documents in Index
-1. Index Queue Errors
-
-New dashboards → **+** → **Solr Overview**.
+| Preset | Widgets, in order |
+| --- | --- |
+| **Solr Overview** (`solrOverview`) | Connection Status, Solr Health, Cache Hit Rates, Last Indexing Run, Index Queue Status, Index Queue Errors, Documents in Index, Search Terms, Search Volume |
+| **Solr Search Insights** (`solrSearchInsights`) | Search Terms, Search Volume, Documents in Index, Index Queue Status, Last Indexing Run |
 
 ## 🧑‍💻 Contributing
 
