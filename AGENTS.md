@@ -60,7 +60,7 @@ ddev composer test:coverage    # PHPUnit with coverage (pcov)
 ddev exec vendor/bin/phpunit -c phpunit.xml --filter <testName>
 ```
 
-CI runs the reusable `tests-typo3` workflow on the PHP and TYPO3 versions in `.github/workflows/tests.yml`, with highest and lowest dependencies. It also runs CGL (PHPStan against the locked TYPO3 13.4 and against 14.3), a security workflow and OpenSSF Scorecard. `docs-check.yml` runs the shared repo-docs check (check-docs and markdownlint) on pull requests and pushes to `main`. It runs warn-only, so it reports but does not fail. `phpunit.xml` fails on warnings and risky tests.
+CI runs the reusable `tests-typo3` workflow on the PHP and TYPO3 versions in `.github/workflows/tests.yml`, with highest and lowest dependencies. It also runs CGL (PHPStan against the locked TYPO3 13.4 and against 14.3), a security workflow and OpenSSF Scorecard. `docs-check.yml` runs the shared repo-docs check (check-docs and markdownlint) on pull requests and pushes to `main`. `phpunit.xml` fails on warnings and risky tests.
 
 Test gotchas:
 
