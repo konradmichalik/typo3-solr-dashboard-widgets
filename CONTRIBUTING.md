@@ -101,13 +101,15 @@ The DDEV setup ships a running Apache Solr container plus demo fixtures (indexed
 ## Workflow
 
 1. Fork the repository and create a feature branch from `main`.
-2. Make your changes and ensure all linters and tests pass.
-3. Use descriptive commit messages following the conventional commits format: `<type>: <description>` (e.g. `feat: add JVM memory widget`, `fix: handle missing Solr version header`).
+1. Make your changes and ensure all linters and tests pass.
+1. Use descriptive commit messages following the conventional commits format: `<type>: <description>` (e.g. `feat: add JVM memory widget`, `fix: handle missing Solr version header`).
 
 ## Submit a pull request
 
 After completing your work, **open a pull request** and provide a description of your changes. Ideally, your PR should reference an issue that explains the problem you are addressing.
 
 All mentioned code quality tools will run automatically on every pull request. For more details, see the relevant [workflows][1].
+
+When behaviour changes, update the affected documentation in the same pull request.
 
 [1]: .github/workflows

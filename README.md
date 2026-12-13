@@ -23,20 +23,20 @@ This extension adds a ready-to-use **Solr Overview** dashboard to the TYPO3 back
 
 ## ✨ Features
 
-- **Connection & Health** — live ping status per site/core and JVM/query metrics
-- **Indexing** — queue status, errors, last and next scheduler run
-- **Search** — volume trend, top queries, queries without results
-- **Index content** — document counts per type across all cores
-- **Caching** — Solr cache hit rates
+- **Connection & Health**: live ping status per site/core and JVM/query metrics
+- **Indexing**: queue status, errors, last and next scheduler run
+- **Search**: volume trend, top queries, queries without results
+- **Index content**: document counts per type across all cores
+- **Caching**: Solr cache hit rates
 
 ## 🔥 Installation
 
 ### Requirements
 
-* TYPO3 13.4 LTS or 14.x
-* PHP 8.2, 8.3, 8.4, 8.5, or 8.6
-* [EXT:solr](https://extensions.typo3.org/extension/solr) ^13.0 or ^14.0
-* `typo3/cms-dashboard`
+- TYPO3 13.4 LTS or 14.x
+- PHP 8.2, 8.3, 8.4, 8.5, or 8.6
+- [EXT:solr](https://extensions.typo3.org/extension/solr) ^13.0 or ^14.0
+- `typo3/cms-dashboard`
 
 ### Composer
 
@@ -59,13 +59,13 @@ Download the zip file from [TYPO3 extension repository (TER)](https://extensions
 vendor/bin/typo3 extension:setup --extension=typo3_solr_dashboard_widgets
 ```
 
-Open **Dashboard** in the TYPO3 backend, click **+** in a tab strip and pick **Solr Overview** from the presets.
+Open **Dashboard** in the TYPO3 backend, click **+** in a tab strip and pick **Solr Overview** from the presets. The new tab shows the widgets for every configured Solr site.
 
 ## ⚡ Usage
 
 ### Widgets
 
-All widgets appear in a dedicated **Apache Solr** group in the "Add widget" dialog. Each widget reads data from Solr and/or EXT:solr directly — no persistent state of its own is stored.
+All widgets appear in a dedicated **Apache Solr** group in the "Add widget" dialog. Each widget reads data from Solr and/or EXT:solr directly; no persistent state of its own is stored.
 
 | Icon | Widget | Source |
 |--------|--------|--------|
@@ -132,7 +132,8 @@ Line chart of daily search volume over the last 14 days, read from `tx_solr_stat
 
 > [!IMPORTANT]
 > Statistics logging must be enabled in TypoScript for this widget to show data:
-> ```
+>
+> ```typoscript
 > plugin.tx_solr.statistics = 1
 > ```
 
@@ -140,9 +141,9 @@ Line chart of daily search volume over the last 14 days, read from `tx_solr_stat
 
 ![Search Terms](docs/images/widget-search-terms.jpg)
 
-Two stacked lists: **Top Queries** (top 3 by count) and **Queries Without Results** (top 3). Uses the same `tx_solr_statistics` data source as Search Volume — the same TypoScript flag is required.
+Two stacked lists: **Top Queries** (top 3 by count) and **Queries Without Results** (top 3). Uses the same `tx_solr_statistics` data source as Search Volume, so the same TypoScript flag is required.
 
-The "Top Search Terms" heading carries a compact storage indicator (e.g. `1.2M`) for the underlying `tx_solr_statistics` table. Hover for the exact row count and the timestamp of the oldest entry. The indicator turns yellow once the table exceeds **1M rows** and red beyond **5M rows**, with the tooltip suggesting a scheduler cleanup task — `tx_solr_statistics` grows unbounded with every search and benefits from periodic pruning on busy sites.
+The "Top Search Terms" heading carries a compact storage indicator (e.g. `1.2M`) for the underlying `tx_solr_statistics` table. Hover for the exact row count and the timestamp of the oldest entry. The indicator turns yellow once the table exceeds **1M rows** and red beyond **5M rows**, with the tooltip suggesting a scheduler cleanup task: `tx_solr_statistics` grows unbounded with every search and benefits from periodic pruning on busy sites.
 
 #### [Cache Hit Rates](Classes/Widgets/CacheHitRatesWidget.php)
 
@@ -150,9 +151,10 @@ The "Top Search Terms" heading carries a compact storage indicator (e.g. `1.2M`)
 
 > [!NOTE]
 > The three Solr searcher caches:
-> - **Filter Cache** — stores results of filter queries (`fq`). A low hit rate often means highly unique or frequently changing filter combinations.
-> - **Query Result Cache** — caches ordered document-ID lists for query + sort combinations. Drops when users rarely repeat the same search.
-> - **Document Cache** — caches stored-field lookups by document ID. Low rates indicate many unique documents being fetched (typically fine for diverse indices).
+>
+> - **Filter Cache**: stores results of filter queries (`fq`). A low hit rate often means highly unique or frequently changing filter combinations.
+> - **Query Result Cache**: caches ordered document-ID lists for query + sort combinations. Drops when users rarely repeat the same search.
+> - **Document Cache**: caches stored-field lookups by document ID. Low rates indicate many unique documents being fetched (typically fine for diverse indices).
 
 Aggregated hit ratios shown as progress bars. Useful for spotting cache tuning opportunities.
 
@@ -160,7 +162,14 @@ Aggregated hit ratios shown as progress bars. Useful for spotting cache tuning o
 
 The extension ships a **Solr Overview** preset (`solrOverview`) that arranges the eight default widgets in the following order:
 
-*Connection Status · Solr Health · Last Indexing Run · Search Terms · Index Queue Status · Search Volume · Documents in Index · Index Queue Errors*
+1. Connection Status
+1. Solr Health
+1. Last Indexing Run
+1. Search Terms
+1. Index Queue Status
+1. Search Volume
+1. Documents in Index
+1. Index Queue Errors
 
 New dashboards → **+** → **Solr Overview**.
 
@@ -170,8 +179,8 @@ Please have a look at [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## 💎 Credits
 
-- [**Apache Solr for TYPO3**](https://github.com/TYPO3-Solr/ext-solr) — every bit of data surfaced by this dashboard (index queue, statistics table, Solr connection objects, scheduler task) originates from the [EXT:solr](https://extensions.typo3.org/extension/solr) team's work.
-- [**Apache Solr**](https://solr.apache.org/) — the search platform itself and its admin `/metrics` + `/admin/info/system` endpoints, which power the Solr Health and Cache Hit Rates widgets.
+- [**Apache Solr for TYPO3**](https://github.com/TYPO3-Solr/ext-solr): every bit of data surfaced by this dashboard (index queue, statistics table, Solr connection objects, scheduler task) originates from the [EXT:solr](https://extensions.typo3.org/extension/solr) team's work.
+- [**Apache Solr**](https://solr.apache.org/): the search platform itself and its admin `/metrics` + `/admin/info/system` endpoints, which power the Solr Health and Cache Hit Rates widgets.
 
 ## ⭐ License
 
