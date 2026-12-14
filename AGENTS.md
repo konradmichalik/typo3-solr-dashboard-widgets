@@ -60,9 +60,10 @@ ddev composer test:coverage    # PHPUnit with coverage (pcov)
 ddev exec vendor/bin/phpunit -c phpunit.xml --filter <testName>
 ```
 
-CI runs the reusable `tests-typo3` workflow on the PHP and TYPO3 versions in `.github/workflows/tests.yml`, with highest and lowest dependencies. It also runs CGL (PHPStan against the locked TYPO3 13.4 and against 14.3), a security workflow and OpenSSF Scorecard. `phpunit.xml` fails on warnings and risky tests.
+CI runs the reusable `tests-typo3` workflow on the PHP and TYPO3 versions in `.github/workflows/tests.yml`, with highest and lowest dependencies. It also runs CGL (PHPStan against the locked TYPO3 13.4 and against 14.3), a security workflow and OpenSSF Scorecard. `docs-check.yml` runs the shared repo-docs check (check-docs and markdownlint) on pull requests and pushes to `main`. `phpunit.xml` fails on warnings and risky tests.
 
 Test gotchas:
+
 - The QueryBuilder mock must stub `createNamedParameter` with `willReturn(':p0')`. `willReturnArgument(0)` returns ints for timestamp parameters and violates the `: string` return type
 - Percent-returning methods of `SearchStatisticsDataProvider` need both `fetchAllAssociative` and `fetchAssociative` mocked
 
