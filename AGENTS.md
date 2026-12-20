@@ -67,6 +67,8 @@ Test gotchas:
 - The QueryBuilder mock must stub `createNamedParameter` with `willReturn(':p0')`. `willReturnArgument(0)` returns ints for timestamp parameters and violates the `: string` return type
 - Percent-returning methods of `SearchStatisticsDataProvider` need both `fetchAllAssociative` and `fetchAssociative` mocked
 
+Translation files and keys are checked by `ddev composer lint:translations` (`move-elevator/typo3-translation-validator`, validation errors and missing references fail the run, orphans are only reported). The validator is not in `composer.json`: `.github/workflows/translations.yml` calls the reusable translations workflow, which installs it in CI. Locally add it first with `ddev composer config allow-plugins.move-elevator/composer-translation-validator true` and `ddev composer require --dev move-elevator/typo3-translation-validator`, and restore `composer.json` and `composer.lock` afterwards.
+
 ## Code style and static analysis
 
 - PHP CS Fixer with `konradmichalik/php-cs-fixer-preset`. It generates the license header, run `ddev cgl fix:php`
