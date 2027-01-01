@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace KonradMichalik\SolrDashboardWidgets\DataProvider;
 
+use Psr\Log\LoggerInterface;
 use Throwable;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Database\{Connection, ConnectionPool};
@@ -31,6 +32,7 @@ final readonly class LastIndexingRunDataProvider
 
     public function __construct(
         private ConnectionPool $connectionPool,
+        private LoggerInterface $logger,
         private Context $context = new Context(),
     ) {}
 
@@ -187,7 +189,13 @@ final readonly class LastIndexingRunDataProvider
                 ->fetchOne('SELECT `'.$column.'` FROM `'.self::TABLE.'` LIMIT 1');
 
             return true;
-        } catch (Throwable) {
+        } catch (Throwable $exception) {
+            $this->logger->debug('Could not probe column of the scheduler task table', [
+                'table' => self::TABLE,
+                'column' => $column,
+                'exception' => $exception,
+            ]);
+
             return false;
         }
     }

@@ -21,6 +21,7 @@ use KonradMichalik\Ttt\Assertion\JsonAssertions;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\{ResponseInterface, StreamInterface};
+use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Solarium\Core\Client\Endpoint;
 use TYPO3\CMS\Core\Http\RequestFactory;
@@ -37,6 +38,7 @@ final class SolrMetricsDataProviderTest extends TestCase
     private SiteRepository&MockObject $siteRepository;
     private ConnectionManager&MockObject $connectionManager;
     private RequestFactory&MockObject $requestFactory;
+    private LoggerInterface&MockObject $logger;
     private SolrMetricsDataProvider $subject;
 
     protected function setUp(): void
@@ -44,11 +46,13 @@ final class SolrMetricsDataProviderTest extends TestCase
         $this->siteRepository = $this->createMock(SiteRepository::class);
         $this->connectionManager = $this->createMock(ConnectionManager::class);
         $this->requestFactory = $this->createMock(RequestFactory::class);
+        $this->logger = $this->createMock(LoggerInterface::class);
 
         $this->subject = new SolrMetricsDataProvider(
             $this->siteRepository,
             $this->connectionManager,
             $this->requestFactory,
+            $this->logger,
         );
     }
 
@@ -63,6 +67,7 @@ final class SolrMetricsDataProviderTest extends TestCase
 
     public function testGetJvmMemoryReturnsNullWhenSolrUnreachable(): void
     {
+        $this->logger->expects(self::once())->method('warning');
         $this->configureOneCoreEndpoint();
         $this->requestFactory->method('request')->willThrowException(new RuntimeException('timeout'));
 

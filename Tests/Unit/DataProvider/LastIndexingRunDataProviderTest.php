@@ -18,6 +18,8 @@ use KonradMichalik\SolrDashboardWidgets\DataProvider\LastIndexingRunDataProvider
 use KonradMichalik\Ttt\Attribute\FreezeTime;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\LoggerInterface;
+use RuntimeException;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Expression\ExpressionBuilder;
 use TYPO3\CMS\Core\Database\Query\QueryBuilder;
@@ -31,12 +33,14 @@ use TYPO3\CMS\Core\Database\Query\QueryBuilder;
 final class LastIndexingRunDataProviderTest extends TestCase
 {
     private ConnectionPool&MockObject $connectionPool;
+    private LoggerInterface&MockObject $logger;
     private LastIndexingRunDataProvider $subject;
 
     protected function setUp(): void
     {
         $this->connectionPool = $this->createMock(ConnectionPool::class);
-        $this->subject = new LastIndexingRunDataProvider($this->connectionPool);
+        $this->logger = $this->createMock(LoggerInterface::class);
+        $this->subject = new LastIndexingRunDataProvider($this->connectionPool, $this->logger);
     }
 
     public function testGetLastRunReturnsNullWhenNoTaskFound(): void
@@ -49,6 +53,19 @@ final class LastIndexingRunDataProviderTest extends TestCase
         $result = $this->subject->getLastRun();
 
         self::assertNull($result);
+    }
+
+    public function testGetLastRunLogsAndFallsBackWhenColumnProbeFails(): void
+    {
+        $this->logger->expects(self::once())->method('debug');
+        $this->connectionPool
+            ->method('getConnectionForTable')
+            ->willThrowException(new RuntimeException('Unknown column'));
+        $this->connectionPool
+            ->method('getQueryBuilderForTable')
+            ->willReturn($this->createConfiguredQueryBuilder(['lastexecution_time' => 1700000000]));
+
+        self::assertSame(['timestamp' => 1700000000], $this->subject->getLastRun());
     }
 
     public function testGetLastRunReturnsTimestampArrayWhenTaskExists(): void

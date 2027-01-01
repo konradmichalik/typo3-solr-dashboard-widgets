@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace KonradMichalik\SolrDashboardWidgets\Widgets\Provider;
 
+use Psr\Log\LoggerInterface;
 use Throwable;
 use TYPO3\CMS\Backend\Routing\UriBuilder as BackendUriBuilder;
 use TYPO3\CMS\Dashboard\Widgets\ButtonProviderInterface;
@@ -36,6 +37,7 @@ final readonly class ModuleButtonProvider implements ButtonProviderInterface
         private BackendUriBuilder $uriBuilder,
         string|array $routeIdentifiers,
         private string $title,
+        private LoggerInterface $logger,
     ) {
         $this->routeIdentifiers = is_array($routeIdentifiers) ? $routeIdentifiers : [$routeIdentifiers];
     }
@@ -50,7 +52,12 @@ final readonly class ModuleButtonProvider implements ButtonProviderInterface
         foreach ($this->routeIdentifiers as $identifier) {
             try {
                 return (string) $this->uriBuilder->buildUriFromRoute($identifier);
-            } catch (Throwable) {
+            } catch (Throwable $exception) {
+                $this->logger->warning('Could not build backend module link', [
+                    'route' => $identifier,
+                    'exception' => $exception,
+                ]);
+
                 continue;
             }
         }

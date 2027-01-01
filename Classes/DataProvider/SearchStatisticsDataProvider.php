@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace KonradMichalik\SolrDashboardWidgets\DataProvider;
 
+use Psr\Log\LoggerInterface;
 use Throwable;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Database\{Connection, ConnectionPool};
@@ -28,6 +29,7 @@ final readonly class SearchStatisticsDataProvider
 
     public function __construct(
         private ConnectionPool $connectionPool,
+        private LoggerInterface $logger,
         private Context $context = new Context(),
     ) {}
 
@@ -38,7 +40,12 @@ final readonly class SearchStatisticsDataProvider
                 ->getConnectionForTable(self::TABLE)
                 ->createSchemaManager()
                 ->tablesExist([self::TABLE]);
-        } catch (Throwable) {
+        } catch (Throwable $exception) {
+            $this->logger->warning('Could not check for the search statistics table', [
+                'table' => self::TABLE,
+                'exception' => $exception,
+            ]);
+
             return false;
         }
     }
@@ -83,7 +90,12 @@ final readonly class SearchStatisticsDataProvider
                 ->from(self::TABLE)
                 ->executeQuery()
                 ->fetchAssociative();
-        } catch (Throwable) {
+        } catch (Throwable $exception) {
+            $this->logger->warning('Could not read the search statistics table', [
+                'table' => self::TABLE,
+                'exception' => $exception,
+            ]);
+
             return null;
         }
 

@@ -18,6 +18,7 @@ use KonradMichalik\SolrDashboardWidgets\DataProvider\SearchStatisticsDataProvide
 use KonradMichalik\Ttt\Attribute\FreezeTime;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\LoggerInterface;
 use RuntimeException;
 use TYPO3\CMS\Core\Database\{Connection, ConnectionPool};
 use TYPO3\CMS\Core\Database\Query\Expression\ExpressionBuilder;
@@ -32,16 +33,19 @@ use TYPO3\CMS\Core\Database\Query\QueryBuilder;
 final class SearchStatisticsDataProviderTest extends TestCase
 {
     private ConnectionPool&MockObject $connectionPool;
+    private LoggerInterface&MockObject $logger;
     private SearchStatisticsDataProvider $subject;
 
     protected function setUp(): void
     {
         $this->connectionPool = $this->createMock(ConnectionPool::class);
-        $this->subject = new SearchStatisticsDataProvider($this->connectionPool);
+        $this->logger = $this->createMock(LoggerInterface::class);
+        $this->subject = new SearchStatisticsDataProvider($this->connectionPool, $this->logger);
     }
 
     public function testIsTableAvailableReturnsFalseOnException(): void
     {
+        $this->logger->expects(self::once())->method('warning');
         $this->connectionPool
             ->method('getConnectionForTable')
             ->willThrowException(new RuntimeException('DB not available'));
@@ -204,6 +208,7 @@ final class SearchStatisticsDataProviderTest extends TestCase
 
     public function testGetStatisticsTableMetaReturnsNullOnException(): void
     {
+        $this->logger->expects(self::once())->method('warning');
         $this->connectionPool
             ->method('getQueryBuilderForTable')
             ->willThrowException(new RuntimeException('DB not available'));

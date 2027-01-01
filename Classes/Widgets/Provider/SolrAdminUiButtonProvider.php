@@ -15,6 +15,7 @@ namespace KonradMichalik\SolrDashboardWidgets\Widgets\Provider;
 
 use ApacheSolrForTypo3\Solr\ConnectionManager;
 use ApacheSolrForTypo3\Solr\Domain\Site\SiteRepository;
+use Psr\Log\LoggerInterface;
 use Throwable;
 use TYPO3\CMS\Dashboard\Widgets\ButtonProviderInterface;
 
@@ -31,6 +32,7 @@ final readonly class SolrAdminUiButtonProvider implements ButtonProviderInterfac
         private SiteRepository $siteRepository,
         private ConnectionManager $connectionManager,
         private string $title,
+        private LoggerInterface $logger,
     ) {}
 
     public function getTitle(): string
@@ -43,7 +45,12 @@ final readonly class SolrAdminUiButtonProvider implements ButtonProviderInterfac
         foreach ($this->siteRepository->getAvailableSites() as $site) {
             try {
                 $connections = $this->connectionManager->getConnectionsBySite($site);
-            } catch (Throwable) {
+            } catch (Throwable $exception) {
+                $this->logger->warning('Could not load Solr connections for site', [
+                    'site' => $site->getLabel(),
+                    'exception' => $exception,
+                ]);
+
                 continue;
             }
             foreach ($connections as $connection) {
