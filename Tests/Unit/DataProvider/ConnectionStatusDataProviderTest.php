@@ -21,6 +21,7 @@ use KonradMichalik\SolrDashboardWidgets\DataProvider\ConnectionStatusDataProvide
 use KonradMichalik\Ttt\Assertion\JsonAssertions;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Solarium\Core\Client\Endpoint;
 
@@ -35,16 +36,19 @@ final class ConnectionStatusDataProviderTest extends TestCase
 
     private SiteRepository&MockObject $siteRepository;
     private ConnectionManager&MockObject $connectionManager;
+    private LoggerInterface&MockObject $logger;
     private ConnectionStatusDataProvider $subject;
 
     protected function setUp(): void
     {
         $this->siteRepository = $this->createMock(SiteRepository::class);
         $this->connectionManager = $this->createMock(ConnectionManager::class);
+        $this->logger = $this->createMock(LoggerInterface::class);
 
         $this->subject = new ConnectionStatusDataProvider(
             $this->siteRepository,
             $this->connectionManager,
+            $this->logger,
         );
     }
 
@@ -61,6 +65,7 @@ final class ConnectionStatusDataProviderTest extends TestCase
 
     public function testGetConnectionsSkipsSiteWhenConnectionLookupFails(): void
     {
+        $this->logger->expects(self::once())->method('warning');
         $site = $this->createMock(Site::class);
 
         $this->siteRepository
@@ -149,6 +154,7 @@ final class ConnectionStatusDataProviderTest extends TestCase
 
     public function testGetConnectionsSetsReachableFalseWhenPingThrows(): void
     {
+        $this->logger->expects(self::once())->method('warning');
         $site = $this->createMock(Site::class);
         $site->method('getLabel')->willReturn('My Site');
 

@@ -15,6 +15,7 @@ namespace KonradMichalik\SolrDashboardWidgets\DataProvider;
 
 use ApacheSolrForTypo3\Solr\ConnectionManager;
 use ApacheSolrForTypo3\Solr\Domain\Site\SiteRepository;
+use Psr\Log\LoggerInterface;
 use Throwable;
 use TYPO3\CMS\Core\Http\RequestFactory;
 
@@ -32,6 +33,7 @@ final readonly class DocumentsInIndexDataProvider
         private SiteRepository $siteRepository,
         private ConnectionManager $connectionManager,
         private RequestFactory $requestFactory,
+        private LoggerInterface $logger,
     ) {}
 
     /**
@@ -77,7 +79,12 @@ final readonly class DocumentsInIndexDataProvider
         foreach ($this->siteRepository->getAvailableSites() as $site) {
             try {
                 $connections = $this->connectionManager->getConnectionsBySite($site);
-            } catch (Throwable) {
+            } catch (Throwable $exception) {
+                $this->logger->warning('Could not load Solr connections for site', [
+                    'site' => $site->getLabel(),
+                    'exception' => $exception,
+                ]);
+
                 continue;
             }
             foreach ($connections as $connection) {
@@ -106,7 +113,12 @@ final readonly class DocumentsInIndexDataProvider
             }
 
             $data = json_decode((string) $response->getBody(), true, 512, \JSON_THROW_ON_ERROR);
-        } catch (Throwable) {
+        } catch (Throwable $exception) {
+            $this->logger->warning('Solr request failed', [
+                'url' => $url,
+                'exception' => $exception,
+            ]);
+
             return null;
         }
 

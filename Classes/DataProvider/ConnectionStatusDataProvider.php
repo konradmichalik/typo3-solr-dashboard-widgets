@@ -16,6 +16,7 @@ namespace KonradMichalik\SolrDashboardWidgets\DataProvider;
 use ApacheSolrForTypo3\Solr\ConnectionManager;
 use ApacheSolrForTypo3\Solr\Domain\Site\SiteRepository;
 use ApacheSolrForTypo3\Solr\System\Solr\SolrConnection;
+use Psr\Log\LoggerInterface;
 use Throwable;
 
 /**
@@ -28,6 +29,7 @@ final readonly class ConnectionStatusDataProvider
     public function __construct(
         private SiteRepository $siteRepository,
         private ConnectionManager $connectionManager,
+        private LoggerInterface $logger,
     ) {}
 
     /**
@@ -46,7 +48,12 @@ final readonly class ConnectionStatusDataProvider
         foreach ($this->siteRepository->getAvailableSites() as $site) {
             try {
                 $siteConnections = $this->connectionManager->getConnectionsBySite($site);
-            } catch (Throwable) {
+            } catch (Throwable $exception) {
+                $this->logger->warning('Could not load Solr connections for site', [
+                    'site' => $site->getLabel(),
+                    'exception' => $exception,
+                ]);
+
                 continue;
             }
 
@@ -79,7 +86,13 @@ final readonly class ConnectionStatusDataProvider
 
         try {
             $reachable = $connection->getReadService()->ping();
-        } catch (Throwable) {
+        } catch (Throwable $exception) {
+            $this->logger->warning('Solr ping failed', [
+                'host' => $endpoint->getHost(),
+                'port' => $endpoint->getPort(),
+                'core' => $endpoint->getCore(),
+                'exception' => $exception,
+            ]);
         }
 
         return [
